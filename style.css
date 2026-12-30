@@ -165,8 +165,8 @@ body {
 
 /* মেয়ে */
 .girl {
-  right: 26%;
-}
+    right: 16%; /* আগে 12% ছিল, এখন 16% করে মেয়েকে আরেকটু কাছে আনা হলো */
+  }
 
 .girl.glow .head {
   border-color: #ff8fa3;
