@@ -163,10 +163,11 @@ body {
   object-position: center 20%;
 }
 
-/* মেয়ে */
+/* মেয়ে (মাঝখান থেকে নির্দিষ্ট পিক্সেল ডানে) */
 .girl {
-    right: 16%; /* আগে 12% ছিল, এখন 16% করে মেয়েকে আরেকটু কাছে আনা হলো */
-  }
+  left: calc(50% + 25px);
+  right: auto;
+}
 
 .girl.glow .head {
   border-color: #ff8fa3;
@@ -371,7 +372,8 @@ body {
   }
 
   .girl {
-    right: 16%;
+    left: calc(50% + 15px);
+    right: auto;
   }
 
   .boy.kneeling {
@@ -402,7 +404,8 @@ body {
   }
 
   .girl {
-    right: 12%; /* মেয়েকে সামান্য বামে আনা হয়েছে যাতে সুন্দর ফ্রেম হয় */
+    left: calc(50% + 8px);
+    right: auto;
   }
 
   .boy.kneeling {

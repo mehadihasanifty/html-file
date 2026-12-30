@@ -43,12 +43,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
-  // স্ক্রিন সাইজ অনুযায়ী ছেলে কোথায় গিয়ে থামবে (গ্যাপ কমানো হয়েছে)
+  // স্ক্রিনের মাঝখান (50%) থেকে নির্দিষ্ট পিক্সেল বামে ছেলে থামবে
   function getTargetBoyPosition() {
     const w = window.innerWidth;
-    if (w <= 480) return "42%";      // আগে 30% ছিল, এখন 42% করা হয়েছে
-    if (w <= 768) return "44%";      // ট্যাবলেট
-    return "58%";                    // ডেস্কটপ
+    if (w <= 480) return "calc(50% - 75px)";  // মোবাইল
+    if (w <= 768) return "calc(50% - 95px)";  // ট্যাবলেট
+    return "calc(50% - 115px)";               // ডেস্কটপ
   }
 
   function createStars() {
