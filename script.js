@@ -17,10 +17,9 @@ document.addEventListener("DOMContentLoaded", function () {
   let audioCtx = null;
   let melodyTimer = null;
 
-  const WALK_DURATION_MS = 7000; // ৭ সেকেন্ড ধরে আস্তে আস্তে হেঁটে আসবে
-  const MESSAGE_DURATION_MS = 6500; // প্রতিটি লেখা ৬.৫ সেকেন্ড থাকবে
+  const WALK_DURATION_MS = 7000;
+  const MESSAGE_DURATION_MS = 6500;
 
-  // প্রপোজাল লেখাগুলো
   const messages = [
     {
       title: "Will You Be Mine Forever? 💖",
@@ -44,10 +43,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
-  // আকাশে ঝিকিমিকি তারা তৈরি করা
+  // স্ক্রিন সাইজ অনুযায়ী ছেলে কোথায় গিয়ে থামবে তার স্মার্ট হিসাব
+  function getTargetBoyPosition() {
+    const w = window.innerWidth;
+    if (w <= 480) return "44%";      // মোবাইল
+    if (w <= 768) return "50%";      // ট্যাবলেট
+    return "58%";                    // ডেস্কটপ
+  }
+
   function createStars() {
     starsContainer.innerHTML = "";
-    for (let i = 0; i < 65; i++) {
+    const count = window.innerWidth <= 480 ? 40 : 65;
+    for (let i = 0; i < count; i++) {
       const star = document.createElement("div");
       star.className = "star";
       const size = Math.random() * 2.5 + 1;
@@ -74,7 +81,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // ৬.৫ সেকেন্ড পরপর ধীরে ধীরে লেখা পরিবর্তন করার ফাংশন
   function startMessageSlideshow() {
     let currentIndex = 0;
 
@@ -116,7 +122,7 @@ document.addEventListener("DOMContentLoaded", function () {
       boy.style.transition =
         "left " + WALK_DURATION_MS + "ms ease-in-out, transform 0.9s ease";
       boy.classList.add("walking");
-      boy.style.left = "58%";
+      boy.style.left = getTargetBoyPosition();
 
       const t2 = setTimeout(() => {
         boy.classList.remove("walking");
@@ -143,8 +149,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const heart = document.createElement("div");
       heart.className = "heart";
       heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      heart.style.left = 30 + Math.random() * 48 + "%";
-      heart.style.fontSize = 18 + Math.random() * 20 + "px";
+      heart.style.left = 15 + Math.random() * 70 + "%";
+      heart.style.fontSize = 18 + Math.random() * 18 + "px";
       heart.style.animationDuration = 3.5 + Math.random() * 2 + "s";
       heartsContainer.appendChild(heart);
 
@@ -156,7 +162,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 320);
   }
 
-  // ব্যাকআপ রোমান্টিক পিয়ানো টিউন
   function startRomanticSynth() {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -192,7 +197,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // গান অটো-প্লে করার ফাংশন
   function playMusicAuto() {
     if (isMusicPlaying) return;
 
@@ -203,14 +207,12 @@ document.addEventListener("DOMContentLoaded", function () {
         musicBtn.textContent = "🔊 Mute Music";
       })
       .catch(() => {
-        // ব্রাউজার অটো-প্লে ব্লক করলে পেজের যেকোনো জায়গায় প্রথম ক্লিক/টাচে গান চালু হবে
         document.addEventListener("click", unlockAudioOnFirstTouch, { once: true });
         document.addEventListener("touchstart", unlockAudioOnFirstTouch, { once: true });
       });
   }
 
   function unlockAudioOnFirstTouch(e) {
-    // যদি সরাসরি মিউজিক বাটনে ক্লিক করে, তাহলে toggleMusic() কাজ করবে
     if (e.target === musicBtn) return;
     if (!isMusicPlaying) {
       bgMusic
@@ -227,7 +229,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // মিউজিক বাটন দিয়ে চালু/বন্ধ করার ফাংশন
   function toggleMusic(e) {
     e.stopPropagation();
     if (!isMusicPlaying) {
