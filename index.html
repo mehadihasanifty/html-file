@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romantic Proposal Animation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scene" id="scene">
+    <!-- আকাশের ঝিকিমিকি তারা -->
+    <div class="stars" id="stars"></div>
+
+    <!-- চাঁদ ও তার আলো -->
+    <div class="moon"></div>
+
+    <!-- প্রপোজাল মেসেজ (ধীরে ধীরে পরিবর্তন হবে ও হালকা নড়াচড়া করবে) -->
+    <div id="proposalMessage" class="message">
+      <div class="message-inner">
+        <h1 id="msgTitle">Will You Be Mine Forever? 💖</h1>
+        <p id="msgSubtitle">তুমি কি আমার জীবনের বাকি পথটুকু একসাথে হাঁটবে?</p>
+      </div>
+    </div>
+
+    <!-- ভাসমান হার্ট / লাভ ইফেক্ট -->
+    <div id="heartsContainer"></div>
+
+    <!-- মেয়ে (ডান পাশে দাঁড়িয়ে থাকবে) -->
+    <div class="character girl" id="girl">
+      <div class="head">
+        <img src="public/girl.jpg" alt="Girl" onerror="this.style.display='none'" />
+      </div>
+      <div class="torso-girl"></div>
+      <div class="body-dress"></div>
+      <div class="legs">
+        <div class="leg"></div>
+        <div class="leg"></div>
+      </div>
+      <div class="shadow"></div>
+    </div>
+
+    <!-- ছেলে (বাম পাশ থেকে আস্তে আস্তে হেঁটে এসে হাঁটু গেড়ে বসবে) -->
+    <div class="character boy" id="boy">
+      <div class="head">
+        <img src="public/boy.jpg" alt="Boy" onerror="this.style.display='none'" />
+      </div>
+      <div class="torso">
+        <div class="arm arm-flower" id="flowerArm">
+          <span class="flower">🌹</span>
+        </div>
+      </div>
+      <div class="legs boy-legs" id="boyLegs">
+        <div class="leg left-leg"></div>
+        <div class="leg right-leg"></div>
+      </div>
+      <div class="shadow boy-shadow"></div>
+    </div>
+
+    <!-- মাটি / পথ -->
+    <div class="ground"></div>
+
+    <!-- ব্যাকগ্রাউন্ড মিউজিক (অটো-প্লে সাপোর্টসহ) -->
+    <audio id="bgMusic" src="public/music.mp3" autoplay loop preload="auto"></audio>
+
+    <!-- কন্ট্রোল বাটন -->
+    <div class="controls">
+      <button id="musicBtn" type="button">🎵 Play Music</button>
+      <button id="replayBtn" type="button">↻ Replay</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
