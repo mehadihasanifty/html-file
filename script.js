@@ -43,11 +43,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
-  // স্ক্রিন সাইজ অনুযায়ী ছেলে কোথায় গিয়ে থামবে তার ফিক্সড হিসাব
+  // স্ক্রিন সাইজ অনুযায়ী ছেলে কোথায় গিয়ে থামবে (গ্যাপ কমানো হয়েছে)
   function getTargetBoyPosition() {
     const w = window.innerWidth;
-    if (w <= 480) return "18%";      // মোবাইল: মেয়ের ঠিক সামনে সুন্দর গ্যাপ রেখে থামবে
-    if (w <= 768) return "32%";      // ট্যাবলেট
+    if (w <= 480) return "30%";      // মোবাইল: মেয়ের কাছাকাছি সুন্দর গ্যাপ রেখে থামবে
+    if (w <= 768) return "38%";      // ট্যাবলেট
     return "58%";                    // ডেস্কটপ
   }
 
