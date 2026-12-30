@@ -15,7 +15,7 @@ body {
   position: relative;
   width: 100vw;
   height: 100vh;
-  height: 100dvh; /* মোবাইলের অ্যাড্রেস বারের জন্য পারফেক্ট হাইট */
+  height: 100dvh;
   background: linear-gradient(180deg, #0d0b26 0%, #2c1654 38%, #7b1e58 68%, #d65a47 88%, #f4a261 100%);
   overflow: hidden;
 }
@@ -37,29 +37,27 @@ body {
 }
 
 @keyframes twinkle {
-  from {
-    opacity: 0.2;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.2);
-  }
+  from { opacity: 0.2; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
 }
 
-/* চাঁদ */
+/* আসল আকাশের মতো সাদাটে-ধূসর (Silvery-Gray) চাঁদ */
 .moon {
   position: absolute;
   top: 7%;
   right: 9%;
   width: clamp(55px, 10vw, 95px);
   height: clamp(55px, 10vw, 95px);
-  background: radial-gradient(circle, #fffbe6 35%, #f6e58d 85%, rgba(246, 229, 141, 0.2) 100%);
+  background:
+    radial-gradient(circle at 30% 35%, rgba(160, 168, 178, 0.35) 0%, transparent 18%),
+    radial-gradient(circle at 65% 60%, rgba(145, 152, 163, 0.3) 0%, transparent 22%),
+    radial-gradient(circle at 45% 70%, rgba(170, 176, 184, 0.25) 0%, transparent 14%),
+    radial-gradient(circle at 35% 35%, #f5f7fa 0%, #dfe4ea 48%, #b8c0cc 85%, #95a0af 100%);
   border-radius: 50%;
   box-shadow:
-    0 0 35px #f6e58d,
-    0 0 90px rgba(246, 229, 141, 0.5),
-    0 0 160px rgba(255, 234, 167, 0.25);
+    0 0 28px rgba(226, 232, 240, 0.65),
+    0 0 75px rgba(203, 213, 225, 0.35),
+    0 0 130px rgba(148, 163, 184, 0.2);
   z-index: 2;
 }
 
@@ -78,7 +76,7 @@ body {
 /* প্রপোজাল মেসেজ */
 .message {
   position: absolute;
-  top: 14%;
+  top: 13%;
   left: 50%;
   transform: translateX(-50%) scale(0.92);
   text-align: center;
@@ -123,7 +121,7 @@ body {
   line-height: 1.45;
 }
 
-/* ক্যারেক্টার স্টাইল (ডেস্কটপ ডিফল্ট) */
+/* ক্যারেক্টার স্টাইল */
 .character {
   position: absolute;
   bottom: 118px;
@@ -132,6 +130,33 @@ body {
   align-items: center;
   z-index: 5;
   transform-origin: bottom center;
+}
+
+/* মাথার উপরের নাম (মেহেদি ও রুহি) */
+.name-tag {
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 20px;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 8;
+  white-space: nowrap;
+}
+
+.girl .name-tag {
+  border-color: rgba(255, 143, 163, 0.8);
+  color: #ffd6e0;
+}
+
+.boy .name-tag {
+  border-color: rgba(255, 234, 167, 0.75);
+  color: #fff3c4;
 }
 
 .shadow {
@@ -144,23 +169,227 @@ body {
   z-index: 1;
 }
 
-/* মাথা ও রিয়েল ফেস */
+/* মাথা ও কার্টুন ফেস */
 .head {
+  position: relative;
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  background: #ffd3b6;
+  background: linear-gradient(145deg, #ffe0c8 0%, #f5c29e 100%);
   border: 2.5px solid rgba(255, 255, 255, 0.85);
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   z-index: 4;
 }
 
 .head img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
+  border-radius: 50%;
+  z-index: 7;
+}
+
+/* কার্টুন চোখ, ভ্রু, নাক ও মুখ */
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.eyebrows {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+}
+
+.eyebrow {
+  width: 12px;
+  height: 4px;
+  border-top: 2px solid #2c1e1d;
+  border-radius: 50%;
+}
+
+.eyes {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+}
+
+.eye {
+  position: relative;
+  width: 7px;
+  height: 9px;
+  background: #1e272e;
+  border-radius: 50%;
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 2.5px;
+  height: 2.5px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+/* মেয়ের চোখের মিষ্টি পাপড়ি */
+.girl-eye::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  width: 5px;
+  height: 2px;
+  background: #1e272e;
+  border-radius: 2px;
+  transform: rotate(-28deg);
+}
+
+.nose {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 6px;
+  border-right: 1.8px solid #c68b67;
+  border-bottom: 1.8px solid #c68b67;
+  border-radius: 0 0 4px 0;
+}
+
+.smile {
+  position: absolute;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 9px;
+  border-bottom: 2.5px solid #9c3d4d;
+  border-radius: 0 0 12px 12px;
+}
+
+.girl-smile {
+  width: 18px;
+  border-bottom: 3px solid #c9184a;
+}
+
+.blush {
+  position: absolute;
+  top: 46px;
+  width: 10px;
+  height: 6px;
+  background: rgba(255, 117, 143, 0.45);
+  border-radius: 50%;
+}
+
+.left-blush { left: 13px; }
+.right-blush { right: 13px; }
+
+/* ==============================
+   মেয়ের (রুহি) নতুন লম্বা ও সুন্দর চুল
+   ============================== */
+/* মাথার পেছনে থাকা লম্বা ঢেউখেলানো চুল (মুখের পেছনে থাকবে, মুখ ঢাকবে না) */
+.girl-hair-back {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 98px;
+  height: 118px;
+  background: linear-gradient(180deg, #1a141c 0%, #2d1f2d 55%, #1a121b 100%);
+  border-radius: 48px 48px 34px 34px;
+  z-index: 2;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* মাথার ওপরের চুল */
+.girl-hair-top {
+  position: absolute;
+  top: -8px;
+  left: -5px;
+  width: 84px;
+  height: 30px;
+  background: #1f1722;
+  border-radius: 46px 46px 12px 12px;
+  z-index: 5;
+}
+
+/* কপালের দুপাশের সুন্দর সাইড-ব্যাংস */
+.girl-bangs-left {
+  position: absolute;
+  top: 4px;
+  left: -6px;
+  width: 34px;
+  height: 38px;
+  background: #1f1722;
+  border-radius: 30px 4px 28px 6px;
+  transform: rotate(-16deg);
+  z-index: 5;
+}
+
+.girl-bangs-right {
+  position: absolute;
+  top: 4px;
+  right: -6px;
+  width: 34px;
+  height: 38px;
+  background: #1f1722;
+  border-radius: 4px 30px 6px 28px;
+  transform: rotate(16deg);
+  z-index: 5;
+}
+
+/* ছোট্ট ঝলমলে কানের দুল */
+.earring {
+  position: absolute;
+  top: 48px;
+  width: 7px;
+  height: 7px;
+  background: #ffeaa7;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffeaa7;
+  z-index: 6;
+}
+
+.left-earring { left: -4px; }
+.right-earring { right: -4px; }
+
+/* ছেলের (মেহেদি) সুন্দর চুল */
+.hair-boy {
+  position: absolute;
+  top: -8px;
+  left: -4px;
+  width: 82px;
+  height: 36px;
+  background: #1e1b24;
+  border-radius: 42px 42px 14px 18px;
+  z-index: 5;
+  box-shadow: inset 0 -3px 6px rgba(255, 255, 255, 0.08);
+}
+
+.hair-boy::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 8px;
+  width: 34px;
+  height: 18px;
+  background: #1e1b24;
+  border-radius: 20px 20px 4px 20px;
+  transform: rotate(12deg);
 }
 
 /* মেয়ে (মাঝখান থেকে নির্দিষ্ট পিক্সেল ডানে) */
@@ -192,7 +421,7 @@ body {
   margin-top: -12px;
   border-radius: 0 0 16px 16px;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
-  z-index: 2;
+  z-index: 3;
 }
 
 .legs {
@@ -358,70 +587,30 @@ body {
   background: rgba(255, 255, 255, 0.3);
 }
 
-/* ==============================
-   ট্যাবলেট ভার্সন (max-width: 768px)
-   ============================== */
+/* ট্যাবলেট ভার্সন */
 @media (max-width: 768px) {
-  .ground {
-    height: 105px;
-  }
-
-  .character {
-    bottom: 103px;
-    transform: scale(0.85);
-  }
-
-  .girl {
-    left: calc(50% + 15px);
-    right: auto;
-  }
-
-  .boy.kneeling {
-    transform: scale(0.85) translateY(34px);
-  }
-
-  .controls {
-    bottom: 14px;
-    right: 14px;
-  }
+  .ground { height: 105px; }
+  .character { bottom: 103px; transform: scale(0.85); }
+  .girl { left: calc(50% + 15px); right: auto; }
+  .boy.kneeling { transform: scale(0.85) translateY(34px); }
+  .controls { bottom: 14px; right: 14px; }
 }
 
-/* ==============================
-   মোবাইল ভার্সন (max-width: 480px)
-   ============================== */
+/* মোবাইল ভার্সন */
 @media (max-width: 480px) {
-  .message {
-    top: 14%;
-  }
-
-  .ground {
-    height: 95px;
-  }
-
-  .character {
-    bottom: 93px;
-    transform: scale(0.75);
-  }
-
-  .girl {
-    left: calc(50% + 8px);
-    right: auto;
-  }
-
-  .boy.kneeling {
-    transform: scale(0.75) translateY(34px);
-  }
-
+  .message { top: 14%; }
+  .ground { height: 95px; }
+  .character { bottom: 93px; transform: scale(0.75); }
+  .girl { left: calc(50% + 8px); right: auto; }
+  .boy.kneeling { transform: scale(0.75) translateY(34px); }
   .boy.kneeling .left-leg {
     transform: rotate(-75deg) translate(-6px, 10px);
     transform-origin: top center;
   }
-
   .boy.kneeling .right-leg {
     transform: rotate(30deg) translate(8px, -2px);
     transform-origin: top center;
   }
-
   .controls {
     bottom: 14px;
     left: 50%;
@@ -429,9 +618,5 @@ body {
     transform: translateX(-50%);
     width: auto;
   }
-
-  .controls button {
-    padding: 8px 14px;
-    font-size: 13px;
-  }
+  .controls button { padding: 8px 14px; font-size: 13px; }
 }

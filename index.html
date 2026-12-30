@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Romantic Proposal Animation</title>
+  <title>মেহেদি ও রুহি - Romantic Proposal</title>
+  <!-- পেজ ওপেন হওয়ার সাথে সাথেই গানটি সবার আগে লোড হবে -->
+  <link rel="preload" as="audio" href="public/music.mp3" type="audio/mpeg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,10 +13,10 @@
     <!-- আকাশের ঝিকিমিকি তারা -->
     <div class="stars" id="stars"></div>
 
-    <!-- চাঁদ ও তার আলো -->
+    <!-- আসল আকাশের মতো সাদাটে-ধূসর চাঁদ -->
     <div class="moon"></div>
 
-    <!-- প্রপোজাল মেসেজ (ধীরে ধীরে পরিবর্তন হবে ও হালকা নড়াচড়া করবে) -->
+    <!-- প্রপোজাল মেসেজ -->
     <div id="proposalMessage" class="message">
       <div class="message-inner">
         <h1 id="msgTitle">Will You Be Mine Forever? 💖</h1>
@@ -25,10 +27,31 @@
     <!-- ভাসমান হার্ট / লাভ ইফেক্ট -->
     <div id="heartsContainer"></div>
 
-    <!-- মেয়ে (ডান পাশে দাঁড়িয়ে থাকবে) -->
+    <!-- মেয়ে: রুহি (রিয়েলিস্টিক লম্বা চুল ও মুখের ডিজাইন) -->
     <div class="character girl" id="girl">
-      <div class="head">
-        <img src="public/girl.jpg" alt="Girl" onerror="this.style.display='none'" />
+      <div class="name-tag">রুহি</div>
+      <div class="girl-hair-back"></div>
+      <div class="head girl-head">
+        <div class="girl-hair-top"></div>
+        <div class="girl-bangs-left"></div>
+        <div class="girl-bangs-right"></div>
+        <div class="earring left-earring"></div>
+        <div class="earring right-earring"></div>
+        <div class="face">
+          <div class="eyebrows">
+            <span class="eyebrow"></span>
+            <span class="eyebrow"></span>
+          </div>
+          <div class="eyes">
+            <span class="eye girl-eye"></span>
+            <span class="eye girl-eye"></span>
+          </div>
+          <div class="nose"></div>
+          <div class="smile girl-smile"></div>
+          <div class="blush left-blush"></div>
+          <div class="blush right-blush"></div>
+        </div>
+        <img src="public/girl.jpg" alt="Ruhi" onerror="this.style.display='none'" />
       </div>
       <div class="torso-girl"></div>
       <div class="body-dress"></div>
@@ -39,10 +62,20 @@
       <div class="shadow"></div>
     </div>
 
-    <!-- ছেলে (বাম পাশ থেকে আস্তে আস্তে হেঁটে এসে হাঁটু গেড়ে বসবে) -->
+    <!-- ছেলে: মেহেদি -->
     <div class="character boy" id="boy">
-      <div class="head">
-        <img src="public/boy.jpg" alt="Boy" onerror="this.style.display='none'" />
+      <div class="name-tag">মেহেদি</div>
+      <div class="head boy-head">
+        <div class="hair-boy"></div>
+        <div class="face">
+          <div class="eyes">
+            <span class="eye"></span>
+            <span class="eye"></span>
+          </div>
+          <div class="nose"></div>
+          <div class="smile boy-smile"></div>
+        </div>
+        <img src="public/boy.jpg" alt="Mehadi" onerror="this.style.display='none'" />
       </div>
       <div class="torso">
         <div class="arm arm-flower" id="flowerArm">
@@ -59,8 +92,8 @@
     <!-- মাটি / পথ -->
     <div class="ground"></div>
 
-    <!-- ব্যাকগ্রাউন্ড মিউজিক (অটো-প্লে সাপোর্টসহ) -->
-    <audio id="bgMusic" src="public/music.mp3" autoplay loop preload="auto"></audio>
+    <!-- ব্যাকগ্রাউন্ড মিউজিক (তাৎক্ষণিক লোডের জন্য autoplay ও preload="auto") -->
+    <audio id="bgMusic" src="public/music.mp3" autoplay loop preload="auto" playsinline></audio>
 
     <!-- কন্ট্রোল বাটন -->
     <div class="controls">

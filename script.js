@@ -1,3 +1,16 @@
+// পেজ লোড হওয়ার আগেই যত দ্রুত সম্ভব মিউজিক চালু করার চেষ্টা
+const earlyAudio = document.getElementById("bgMusic");
+if (earlyAudio) {
+  earlyAudio.volume = 1.0;
+  earlyAudio.load();
+  const tryPlay = earlyAudio.play();
+  if (tryPlay !== undefined) {
+    tryPlay.catch(() => {
+      // ব্রাউজার ব্লক করলে নিচের ডোম লিসেনার সাথে সাথে হ্যান্ডেল করবে
+    });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const boy = document.getElementById("boy");
   const girl = document.getElementById("girl");
@@ -162,6 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 320);
   }
 
+  // ব্যাকআপ রোমান্টিক পিয়ানো টিউন
   function startRomanticSynth() {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -197,36 +211,55 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function playMusicAuto() {
+  function setMusicPlayingState() {
+    isMusicPlaying = true;
+    musicBtn.textContent = "🔊 Mute Music";
+    removeUnlockListeners();
+  }
+
+  // সব ধরনের ইউজার ইন্টার‍্যাকশনের সাথে সাথেই (0ms দেরিতে) গান চালু হবে
+  function unlockAudioNow(e) {
+    if (e && e.target === musicBtn) return;
     if (isMusicPlaying) return;
 
     bgMusic
       .play()
-      .then(() => {
-        isMusicPlaying = true;
-        musicBtn.textContent = "🔊 Mute Music";
-      })
+      .then(setMusicPlayingState)
       .catch(() => {
-        document.addEventListener("click", unlockAudioOnFirstTouch, { once: true });
-        document.addEventListener("touchstart", unlockAudioOnFirstTouch, { once: true });
+        startRomanticSynth();
+        setMusicPlayingState();
       });
   }
 
-  function unlockAudioOnFirstTouch(e) {
-    if (e.target === musicBtn) return;
-    if (!isMusicPlaying) {
-      bgMusic
-        .play()
-        .then(() => {
-          isMusicPlaying = true;
-          musicBtn.textContent = "🔊 Mute Music";
-        })
-        .catch(() => {
-          startRomanticSynth();
-          isMusicPlaying = true;
-          musicBtn.textContent = "🔊 Mute Music";
-        });
+  const unlockEvents = ["pointerdown", "click", "touchstart", "keydown"];
+  function addUnlockListeners() {
+    unlockEvents.forEach((evt) => {
+      document.addEventListener(evt, unlockAudioNow, { passive: true });
+    });
+  }
+
+  function removeUnlockListeners() {
+    unlockEvents.forEach((evt) => {
+      document.removeEventListener(evt, unlockAudioNow);
+    });
+  }
+
+  // অডিও প্লে হতে শুরু করলেই বাটনের টেক্সট আপডেট হবে
+  bgMusic.addEventListener("playing", setMusicPlayingState);
+
+  function playMusicAuto() {
+    if (isMusicPlaying || !bgMusic.paused) {
+      setMusicPlayingState();
+      return;
     }
+
+    bgMusic
+      .play()
+      .then(setMusicPlayingState)
+      .catch(() => {
+        // ব্রাউজার অটো-প্লে আটকালে প্রথম টাচ/ক্লিকেই সাথে সাথে চালু হবে
+        addUnlockListeners();
+      });
   }
 
   function toggleMusic(e) {
@@ -234,14 +267,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!isMusicPlaying) {
       bgMusic
         .play()
-        .then(() => {
-          isMusicPlaying = true;
-          musicBtn.textContent = "🔊 Mute Music";
-        })
+        .then(setMusicPlayingState)
         .catch(() => {
           startRomanticSynth();
-          isMusicPlaying = true;
-          musicBtn.textContent = "🔊 Mute Music";
+          setMusicPlayingState();
         });
     } else {
       bgMusic.pause();
