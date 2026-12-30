@@ -371,7 +371,7 @@ body {
   }
 
   .girl {
-    right: 18%;
+    right: 16%;
   }
 
   .boy.kneeling {
@@ -389,7 +389,7 @@ body {
    ============================== */
 @media (max-width: 480px) {
   .message {
-    top: 16%;
+    top: 14%;
   }
 
   .ground {
@@ -398,15 +398,25 @@ body {
 
   .character {
     bottom: 93px;
-    transform: scale(0.72);
+    transform: scale(0.75);
   }
 
   .girl {
-    right: 10%;
+    right: 8%;
   }
 
   .boy.kneeling {
-    transform: scale(0.72) translateY(34px);
+    transform: scale(0.75) translateY(34px);
+  }
+
+  .boy.kneeling .left-leg {
+    transform: rotate(-75deg) translate(-6px, 10px);
+    transform-origin: top center;
+  }
+
+  .boy.kneeling .right-leg {
+    transform: rotate(30deg) translate(8px, -2px);
+    transform-origin: top center;
   }
 
   .controls {
