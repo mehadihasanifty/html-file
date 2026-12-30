@@ -1,32 +1,18 @@
-// পেজ লোড হওয়ার আগেই যত দ্রুত সম্ভব মিউজিক চালু করার চেষ্টা
-const earlyAudio = document.getElementById("bgMusic");
-if (earlyAudio) {
-  earlyAudio.volume = 1.0;
-  earlyAudio.load();
-  const tryPlay = earlyAudio.play();
-  if (tryPlay !== undefined) {
-    tryPlay.catch(() => {
-      // ব্রাউজার ব্লক করলে নিচের ডোম লিসেনার সাথে সাথে হ্যান্ডেল করবে
-    });
-  }
-}
-
 document.addEventListener("DOMContentLoaded", function () {
+  const startOverlay = document.getElementById("startOverlay");
+  const startBtn = document.getElementById("startBtn");
   const boy = document.getElementById("boy");
   const girl = document.getElementById("girl");
   const proposalMessage = document.getElementById("proposalMessage");
   const msgTitle = document.getElementById("msgTitle");
   const msgSubtitle = document.getElementById("msgSubtitle");
   const heartsContainer = document.getElementById("heartsContainer");
-  const replayBtn = document.getElementById("replayBtn");
-  const musicBtn = document.getElementById("musicBtn");
   const bgMusic = document.getElementById("bgMusic");
   const starsContainer = document.getElementById("stars");
 
   let heartInterval = null;
   let messageInterval = null;
   let timers = [];
-  let isMusicPlaying = false;
   let audioCtx = null;
   let melodyTimer = null;
 
@@ -175,8 +161,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 320);
   }
 
-  // ব্যাকআপ রোমান্টিক পিয়ানো টিউন
+  // ব্যাকআপ রোমান্টিক পিয়ানো টিউন (যদি public/music.mp3 মিসিং থাকে)
   function startRomanticSynth() {
+    if (melodyTimer) return;
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
@@ -204,89 +191,21 @@ document.addEventListener("DOMContentLoaded", function () {
     melodyTimer = setInterval(playNote, 650);
   }
 
-  function stopRomanticSynth() {
-    if (melodyTimer) {
-      clearInterval(melodyTimer);
-      melodyTimer = null;
-    }
-  }
+  // বাটনে ক্লিক করলেই ওভারলে গায়েব হবে, সাথে সাথেই গান ও অ্যানিমেশন শুরু হবে
+  function startExperience() {
+    startOverlay.classList.add("hide");
 
-  function setMusicPlayingState() {
-    isMusicPlaying = true;
-    musicBtn.textContent = "🔊 Mute Music";
-    removeUnlockListeners();
-  }
-
-  // সব ধরনের ইউজার ইন্টার‍্যাকশনের সাথে সাথেই (0ms দেরিতে) গান চালু হবে
-  function unlockAudioNow(e) {
-    if (e && e.target === musicBtn) return;
-    if (isMusicPlaying) return;
-
-    bgMusic
-      .play()
-      .then(setMusicPlayingState)
-      .catch(() => {
-        startRomanticSynth();
-        setMusicPlayingState();
-      });
-  }
-
-  const unlockEvents = ["pointerdown", "click", "touchstart", "keydown"];
-  function addUnlockListeners() {
-    unlockEvents.forEach((evt) => {
-      document.addEventListener(evt, unlockAudioNow, { passive: true });
+    bgMusic.volume = 1.0;
+    bgMusic.currentTime = 0;
+    bgMusic.play().catch(() => {
+      startRomanticSynth();
     });
-  }
 
-  function removeUnlockListeners() {
-    unlockEvents.forEach((evt) => {
-      document.removeEventListener(evt, unlockAudioNow);
-    });
-  }
-
-  // অডিও প্লে হতে শুরু করলেই বাটনের টেক্সট আপডেট হবে
-  bgMusic.addEventListener("playing", setMusicPlayingState);
-
-  function playMusicAuto() {
-    if (isMusicPlaying || !bgMusic.paused) {
-      setMusicPlayingState();
-      return;
-    }
-
-    bgMusic
-      .play()
-      .then(setMusicPlayingState)
-      .catch(() => {
-        // ব্রাউজার অটো-প্লে আটকালে প্রথম টাচ/ক্লিকেই সাথে সাথে চালু হবে
-        addUnlockListeners();
-      });
-  }
-
-  function toggleMusic(e) {
-    e.stopPropagation();
-    if (!isMusicPlaying) {
-      bgMusic
-        .play()
-        .then(setMusicPlayingState)
-        .catch(() => {
-          startRomanticSynth();
-          setMusicPlayingState();
-        });
-    } else {
-      bgMusic.pause();
-      stopRomanticSynth();
-      isMusicPlaying = false;
-      musicBtn.textContent = "🎵 Play Music";
-    }
+    startProposalAnimation();
   }
 
   createStars();
-  startProposalAnimation();
-  playMusicAuto();
 
-  replayBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    startProposalAnimation();
-  });
-  musicBtn.addEventListener("click", toggleMusic);
+  // ওভারলে-এর বাটনে ক্লিক/ট্যাপ করলে ১০০% গ্যারান্টিসহ গান চলবে
+  startBtn.addEventListener("click", startExperience);
 });

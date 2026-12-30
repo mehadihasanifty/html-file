@@ -9,6 +9,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- শুরুতে শুধু একটি রোমান্টিক ওভারলে থাকবে; ক্লিক করলেই গান ও অ্যানিমেশন একসাথে চালু হবে -->
+  <div class="start-overlay" id="startOverlay">
+    <div class="start-card">
+      <h2>For You, রুহি 💖</h2>
+      <p>একটা ছোট্ট সারপ্রাইজ তোমার জন্য...</p>
+      <button id="startBtn" type="button">Tap to Open 🌹</button>
+    </div>
+  </div>
+
   <div class="scene" id="scene">
     <!-- আকাশের ঝিকিমিকি তারা -->
     <div class="stars" id="stars"></div>
@@ -92,14 +101,8 @@
     <!-- মাটি / পথ -->
     <div class="ground"></div>
 
-    <!-- ব্যাকগ্রাউন্ড মিউজিক (তাৎক্ষণিক লোডের জন্য autoplay ও preload="auto") -->
-    <audio id="bgMusic" src="public/music.mp3" autoplay loop preload="auto" playsinline></audio>
-
-    <!-- কন্ট্রোল বাটন -->
-    <div class="controls">
-      <button id="musicBtn" type="button">🎵 Play Music</button>
-      <button id="replayBtn" type="button">↻ Replay</button>
-    </div>
+    <!-- ব্যাকগ্রাউন্ড মিউজিক -->
+    <audio id="bgMusic" src="public/music.mp3" loop preload="auto" playsinline></audio>
   </div>
 
   <script src="script.js"></script>
